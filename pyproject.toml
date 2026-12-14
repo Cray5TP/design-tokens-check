@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "design-tokens-check"
+version = "0.1.0"
+description = "tokens.json in: CSS variables, ESM, Python and a WCAG contrast report out. Fails the build on low-contrast pairs."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+design-tokens-check = "design_tokens_check:main"
+
+[tool.setuptools]
+py-modules = ["design_tokens_check"]

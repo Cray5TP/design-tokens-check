@@ -1,0 +1,76 @@
+{
+  "machine": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD / Python 3.12.8 / Windows",
+  "date": "2026-12-14",
+  "planted": {
+    "pairs": 400,
+    "oracle_fail": 257,
+    "caught": 257,
+    "missed": 0,
+    "false_positive": 0,
+    "within_0.2_of_4.5": 97,
+    "max_ratio_diff_vs_oracle": 3.552713678800501e-15
+  },
+  "time": [
+    {
+      "color_tokens": 100,
+      "pairs_checked": 50,
+      "ms_in_memory": 1.0,
+      "ms_with_files": 3.2,
+      "bytes": {
+        "tokens.css": 2659,
+        "tokens.mjs": 2801,
+        "tokens.py": 2695,
+        "contrast.json": 13610
+      }
+    },
+    {
+      "color_tokens": 1000,
+      "pairs_checked": 500,
+      "ms_in_memory": 8.0,
+      "ms_with_files": 13.4,
+      "bytes": {
+        "tokens.css": 22359,
+        "tokens.mjs": 23401,
+        "tokens.py": 23295,
+        "contrast.json": 137135
+      }
+    },
+    {
+      "color_tokens": 10000,
+      "pairs_checked": 5000,
+      "ms_in_memory": 96.3,
+      "ms_with_files": 99.2,
+      "bytes": {
+        "tokens.css": 228359,
+        "tokens.mjs": 238401,
+        "tokens.py": 238295,
+        "contrast.json": 1381566
+      }
+    },
+    {
+      "color_tokens": 100000,
+      "pairs_checked": 50000,
+      "ms_in_memory": 1095.9,
+      "ms_with_files": 947.9,
+      "bytes": {
+        "tokens.css": 2378359,
+        "tokens.mjs": 2478401,
+        "tokens.py": 2478295,
+        "contrast.json": 13914689
+      }
+    }
+  ],
+  "example": {
+    "good_pairs": 18,
+    "good_failed": 0,
+    "bad_pairs": 18,
+    "bad_failed": 13,
+    "bytes": {
+      "tokens.css": 822,
+      "tokens.mjs": 938,
+      "tokens.py": 832,
+      "contrast.json": 4918
+    },
+    "build_ms_median_200": 0.407
+  }
+}

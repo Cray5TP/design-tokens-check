@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+h1{font:800 58px/1.04 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--haiku),var(--opus));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 20px/1.45 Inter;color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.stat{padding:36px 36px 30px;position:relative}
+.stat .big{font:700 88px/1 'JetBrains Mono';letter-spacing:-.04em;margin:14px 0 10px}
+.stat .lbl{font:500 18px/1.4 Inter}.stat .note{font:400 14px/1.5 Inter;color:var(--text-secondary);margin-top:8px}
+.bars{margin-top:24px;display:grid;gap:10px}.bar{height:14px;border-radius:4px}
+.row{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:5px}.row b{color:var(--text-primary);font-weight:500}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+
+</style></head><body><div class="frame"><div>
+<div class="eyebrow">tokens.json · design-tokens-check</div>
+<h1>Your palette<br>fails WCAG.<br><em>Know at build time.</em></h1>
+<p class="sub">One tokens.json in. CSS variables, ESM, Python and a per-pair contrast report out. Exit code 1 when a pair misses its level.</p>
+<div class="chips"><span class="chip">tokens.css</span><span class="chip">tokens.mjs</span><span class="chip">tokens.py</span><span class="chip">contrast.json</span></div></div>
+<div class="card stat"><span class="badge">MEASURED</span>
+<div class="eyebrow">400 random pairs · 257 below AA 4.5</div>
+<div class="big">257/257</div>
+<div class="lbl">failing pairs caught, 0 false alarms</div>
+<div class="bars">
+<div><div class="row"><span>below AA (independent Decimal check)</span><b>257</b></div><div class="bar" style="background:var(--sonnet);width:100%"></div></div>
+<div><div class="row"><span>flagged by design-tokens-check</span><b>257</b></div><div class="bar" style="background:var(--haiku);width:100.0%"></div></div></div>
+<div class="note">10,000 color tokens build in 96 ms. Reproduce: <span class="mono" style="color:var(--text-primary)">python analysis/bench.py</span></div></div></div></body></html>
