@@ -23,6 +23,12 @@
 
 <p align="center"><img src="assets/results.png" alt="Contrast matrix of the draft palette: 13 of 18 pairs fail" width="100%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+The 18 text and background pairs of `examples/tidepool-bad.json` as swatches (left) and with the checker's ratio and verdict per pair (right): 13 fail their WCAG level. Regenerate with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 Design tokens usually live in a JSON file, get copied into CSS, JS and Python by hand or by a build script, and nobody checks whether the muted text color is readable on the background until a user complains. `design-tokens-check` is a single-file tool with no dependencies that does both jobs in one pass: it writes the outputs and checks the text/background pairs you declare, so a low-contrast palette fails the build.

@@ -23,6 +23,12 @@
 
 <p align="center"><img src="assets/results.png" alt="초안 팔레트의 대비 행렬: 18쌍 중 13쌍 실패" width="100%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+
+`examples/tidepool-bad.json`의 글자·배경 색 18쌍을 색 견본으로 본 모습(왼쪽)과 검사기가 쌍마다 대비비와 판정을 붙인 모습(오른쪽)이에요. 13쌍이 WCAG 단계에 못 미쳐요. `python analysis/before_after.py`로 다시 만들어요.
+
 ## 🤔 왜 만들었나요
 
 디자인 토큰은 보통 JSON 파일에 두고 CSS, JS, Python으로 손이나 빌드 스크립트로 옮겨요. 그런데 보조 글자색이 배경 위에서 읽히는지는 사용자가 불평하기 전까지 아무도 확인하지 않아요. `design-tokens-check`는 의존성 없는 파일 하나로 두 가지를 한 번에 해요. 출력 파일을 쓰고, 선언한 글자/배경 쌍의 대비를 검사해서 대비가 낮은 팔레트는 빌드를 실패시켜요.
