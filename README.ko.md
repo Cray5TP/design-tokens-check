@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="팔레트가 WCAG를 못 넘는지 빌드할 때 알려줘요. 기준 미달 257쌍 중 257쌍을 잡았어요 (측정값)." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="팔레트가 WCAG를 못 넘는지 빌드할 때 알려줘요. 기준 미달 257쌍 중 257쌍을 잡았어요 (측정값)." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,11 +21,11 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="초안 팔레트의 대비 행렬: 18쌍 중 13쌍 실패" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="초안 팔레트의 대비 행렬: 18쌍 중 13쌍 실패" width="100%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="전후 비교" width="100%"></p>
 
 `examples/tidepool-bad.json`의 글자·배경 색 18쌍을 색 견본으로 본 모습(왼쪽)과 검사기가 쌍마다 대비비와 판정을 붙인 모습(오른쪽)이에요. 13쌍이 WCAG 단계에 못 미쳐요. `python analysis/before_after.py`로 다시 만들어요.
 
@@ -74,11 +74,11 @@ failed = [r for r in rows if not r["ok"]]                   # r["ratio"], r["req
 - **나쁜 팔레트는 바로 드러나요.** `examples/tidepool-bad.json`은 18쌍 중 13쌍이 실패하고, 짝이 되는 `examples/tidepool.json`은 실패가 0개예요. AA를 통과한 쌍은 18개 대 5개예요.
 
 <table><tr>
-<td width="50%"><img src="assets/fig1-build-time.png" alt="그림 1 빌드 시간"><br><sub><b>그림 1</b> 색 토큰 수별 빌드 시간(양대수): 1 ms에서 1.1초.</sub></td>
-<td width="50%"><img src="assets/fig2-planted.png" alt="그림 2 심어 둔 실패"><br><sub><b>그림 2</b> 비율 순으로 정렬한 400쌍: 257쌍 표시, 143쌍 통과, 오판 0.</sub></td>
+<td width="50%"><img src="assets/fig1-build-time.ko.png" alt="그림 1 빌드 시간"><br><sub><b>그림 1</b> 색 토큰 수별 빌드 시간(양대수): 1 ms에서 1.1초.</sub></td>
+<td width="50%"><img src="assets/fig2-planted.ko.png" alt="그림 2 심어 둔 실패"><br><sub><b>그림 2</b> 비율 순으로 정렬한 400쌍: 257쌍 표시, 143쌍 통과, 오판 0.</sub></td>
 </tr><tr>
-<td><img src="assets/fig3-sizes.png" alt="그림 3 출력 크기"><br><sub><b>그림 3</b> 테마 2개 예제의 출력 크기: CSS 822 B, ESM 938 B, Python 832 B, 보고서 4.9 KB.</sub></td>
-<td><img src="assets/fig4-levels.png" alt="그림 4 수준별 통과"><br><sub><b>그림 4</b> AA-large, AA, AAA를 통과한 쌍(18쌍 중): 통과 팔레트 대 초안.</sub></td>
+<td><img src="assets/fig3-sizes.ko.png" alt="그림 3 출력 크기"><br><sub><b>그림 3</b> 테마 2개 예제의 출력 크기: CSS 822 B, ESM 938 B, Python 832 B, 보고서 4.9 KB.</sub></td>
+<td><img src="assets/fig4-levels.ko.png" alt="그림 4 수준별 통과"><br><sub><b>그림 4</b> AA-large, AA, AAA를 통과한 쌍(18쌍 중): 통과 팔레트 대 초안.</sub></td>
 </tr></table>
 
 테스트는 `python -m pytest`로 돌려요(21개, 오프라인, 0.2초). 공개된 WCAG 기준값과 대비 계산(흰 바탕의 `#777`은 4.48, `#767676`은 4.54, 흰색 위 검정은 21), 실패 쌍 감지, 반올림이 아닌 정확한 비율로 4.5를 판정하는지, CSS / Python / ESM 출력을 다시 읽어 입력 색과 같은지(Node가 있으면 ESM도 실제로 import), 반복 빌드 결과가 바이트 단위로 같은지를 확인해요.
