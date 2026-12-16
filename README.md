@@ -23,6 +23,10 @@
 
 <p align="center"><img src="assets/results.png" alt="Contrast matrix of the draft palette: 13 of 18 pairs fail" width="100%"></p>
 
+## 🌱 New here?
+
+Websites and apps keep their colors in a list (a "design token" file). Light gray text on a white background looks stylish but many people cannot read it, and nobody notices until someone complains. design-tokens-check reads your color list, writes it out in the formats web and Python code use, and checks every text-on-background pair against the international accessibility rule (WCAG). If a pair is too hard to read, the check fails like a failing test, so the problem is caught before release. It suits designers and developers who maintain a palette. **257 of 257** means we made 400 test pairs, 257 of which really were too low-contrast, and the tool flagged all 257 and flagged nothing else.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -98,6 +102,8 @@ All numbers come from `python analysis/bench.py` (raw output in [analysis/result
 <td><img src="assets/fig4-levels.png" alt="Fig. 4 passes per level"><br><sub><b>Fig. 4</b> Pairs passing AA-large, AA and AAA (of 18): passing palette vs draft.</sub></td>
 </tr></table>
 
+**What good vs. bad looks like:** a contrast ratio runs from 1 (identical colors, invisible) to 21 (black on white). Normal text should reach at least 4.5 (level AA); 7 (AAA) is better still; big text can get by with 3. So a higher ratio is better, and anything under its required level is a FAIL. For the benchmark, you want "missed" and "false alarms" both at 0. For speed, lower is better, and 96 ms for 10,000 colors is far beyond what any real palette needs.
+
 Run the tests with `python -m pytest` (21 tests, offline, 0.2 s): contrast math against published reference values (`#777` on white is 4.48, `#767676` is 4.54, black on white is 21), a failing pair is detected, the 4.5 threshold is applied to the exact ratio and not the rounded one, round trips of the CSS / Python / ESM output back to the input colors (the ESM file is also imported in Node when it is installed), and byte-identical output on repeated builds.
 
 ## ⚙️ How it works
@@ -113,6 +119,31 @@ Run the tests with `python -m pytest` (21 tests, offline, 0.2 s): contrast math 
 - **The accuracy test is partly circular.** The Decimal check implements the same formula, so it catches float and rounding mistakes in the tool, not mistakes in WCAG itself. The 400 pairs are generated, not taken from real interfaces.
 - **One machine.** Timings are from a single desktop CPU; a laptop or CI runner will differ. The 100,000-token case is a synthetic palette, not a real design system.
 - **Small scope on purpose.** No Style Dictionary or Figma Tokens format, no SCSS, no CSS `color-scheme`, no token aliases or references (`{color.brand}`).
+
+## 📖 Words used here
+
+- **Design tokens**: the named building blocks of a design (colors, spacing sizes) stored in one file so every place uses the same values.
+- **JSON**: a plain-text format for storing named values that people and programs can both read.
+- **CSS custom properties (variables)**: named values in a web page's style sheet, like `--dt-ink`, that you reuse everywhere.
+- **ESM / ES module**: the modern way to share JavaScript code between files.
+- **Python module / dict**: a Python file you can import, and its simple name-to-value table.
+- **WCAG**: the Web Content Accessibility Guidelines, the international rules for making sites usable by people with low vision and others.
+- **Contrast ratio**: a number for how different two colors are in brightness. Higher means easier to read.
+- **AA / AA-large / AAA**: the levels of the rule. AA needs 4.5, AA-large needs 3 (for big or bold text), AAA needs 7.
+- **Relative luminance**: how bright a color looks to the human eye, from 0 (black) to 1 (white).
+- **Pair (fg / bg)**: one text (foreground) color on one background color.
+- **Theme**: a full set of colors, like a light mode and a dark mode.
+- **Hex color (`#RRGGBB`) / sRGB**: a way of writing a screen color as red, green and blue amounts. sRGB is the standard screen color space.
+- **oklch**: a newer way to describe a color by lightness, color strength (chroma) and hue. **Gamut** is the range of colors a screen can show.
+- **Exit code**: a number a program hands back when it ends. 0 means success, 1 here means "at least one pair failed", so a build system can stop.
+- **CI runner**: a computer in the cloud that runs your checks automatically on every change.
+- **Decimal implementation**: a second, separate calculation using exact decimal math, used to double-check the first.
+- **Ground truth / planted problems / false alarm**: the known right answer; mistakes added on purpose to test the tool; and a complaint about something that is actually fine.
+- **Median / log-log chart**: the middle result, and a chart where both axes multiply per step so tiny and huge values fit.
+- **APCA**: a newer proposed contrast method, not used here.
+- **Style Dictionary / Figma Tokens / SCSS**: other tools and formats for design tokens and styles; not supported here.
+- **pytest / offline tests / byte-identical output**: automatic checks that need no internet, and the promise that the same input always gives exactly the same files.
+- **Dependency**: another program needed in order to run. This tool needs none.
 
 ## ⭐ If this helped
 
